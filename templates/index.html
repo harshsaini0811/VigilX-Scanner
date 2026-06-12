@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vigil-X Mainframe</title>
+    <style>
+        body { background-color: #050811; color: #00ff66; font-family: 'Courier New', Courier, monospace; padding-top: 150px; text-align: center; margin: 0; }
+        .terminal-box { max-width: 700px; margin: 0 auto; background: #0a1124; padding: 45px; border-radius: 6px; border: 1px dashed #00ff66; box-shadow: 0 0 25px rgba(0, 255, 102, 0.15); }
+        h1 { font-size: 38px; font-weight: bold; margin: 0 0 10px 0; color: #fff; text-shadow: 0 0 10px #00ff66; letter-spacing: 3px; }
+        .system-status { font-size: 13px; color: #5271ff; margin-bottom: 35px; text-transform: uppercase; }
+        input[type="text"] { width: 85%; padding: 16px; border: 1px solid #5271ff; background: #030611; color: #fff; font-size: 16px; font-family: inherit; border-radius: 4px; outline: none; }
+        input[type="text"]:focus { border-color: #00ff66; box-shadow: 0 0 15px rgba(0, 255, 102, 0.3); }
+        .btn-launch { margin-top: 30px; width: 90%; padding: 16px; background: #00ff66; color: #050811; border: none; font-size: 16px; font-weight: bold; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; border-radius: 4px; box-shadow: 0 4px 15px rgba(0,255,102,0.3); }
+        
+        /* Loader Style */
+        .loader { display: none; margin-top: 30px; color: #ffaa00; font-size: 16px; font-weight: bold; }
+        .spinner { width: 40px; height: 40px; border: 4px solid #0a1124; border-top: 4px solid #ffaa00; border-radius: 50%; margin: 15px auto; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+    <script>
+        function startScanAnimation() {
+            document.getElementById('form-elements').style.display = 'none';
+            document.getElementById('loader-engine').style.display = 'block';
+        }
+    </script>
+</head>
+<body>
+    <div class="terminal-box">
+        <h1>VIGIL-X SYSTEM</h1>
+        <div class="system-status">⚡ SECURE NETWORK PENETRATION & INTEL RECON INTERFACE ⚡</div>
+        
+        <form action="/scan" method="POST" onsubmit="startScanAnimation()">
+            <div id="form-elements">
+                <input type="text" name="url" placeholder="ENTER TARGET DOMAIN (e.g., scanme.nmap.org)" required autocomplete="off"><br>
+                <button type="submit" class="btn-launch">Execute Deep Threat Audit</button>
+            </div>
+        </form>
+
+        <div id="loader-engine" class="loader">
+            <div class="spinner"></div>
+            <div>[+] INITIALIZING VIGIL-X SCRIPT MALWARE ENGINES...</div>
+            <div style="font-size:12px; color:#8892b0; margin-top:5px;">Scanning Ports & Fetching DNS Information (Please wait)...</div>
+        </div>
+    </div>
+</body>
+</html>
